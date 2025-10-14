@@ -19,7 +19,7 @@ export const chatService = {
          model: 'gpt-4o-mini',
          input: prompt,
          temperature: 0.2,
-         max_output_tokens: 100,
+         max_output_tokens: 200,
          previous_response_id:
             conversationRepository.getLastResponseId(conversationId),
       });
@@ -27,8 +27,8 @@ export const chatService = {
       conversationRepository.setLastResponseId(conversationId, response.id);
 
       return {
-        id:response.id,
-        message:response.output_text
+         id: response.id,
+         message: response.output_text,
       };
    },
 };
